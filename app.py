@@ -3,6 +3,12 @@ import pandas as pd
 import joblib
 from src.predict import predict
 
+import os
+
+if not os.path.exists("model/crop_model.pkl"):
+    from src.train_model import train
+    train()
+
 st.set_page_config(page_title="Crop Yield Predictor", layout="centered")
 
 # Load model metrics
